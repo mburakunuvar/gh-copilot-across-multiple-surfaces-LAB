@@ -1,7 +1,7 @@
 ---
 name: "Step 7 — GH Copilot SDK Page"
 about: "Build the GH Copilot SDK child page"
-title: "GH Copilot SDK Page"
+title: "7- GH Copilot SDK Page"
 assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
@@ -23,7 +23,7 @@ In Copilot CLI, use `/fleet` with the suggested prompt to coordinate parallel su
 After the CLI page PR is merged, create `lab/sdk-page` from the updated `main` as shown under **Start an exercise branch** in the README. You do not need to install the SDK; this exercise creates an informational page.
 
 ## Suggested prompt
-> /fleet Complete the "GH Copilot SDK Page" issue. Use independent subtasks for source research and content planning, with one agent responsible for final page edits. Update only gh-copilot-sdk.html, explain what the SDK enables using the linked repository, match the home page style, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "7- GH Copilot SDK Page" issue. Use independent subtasks for source research and content planning, with one agent responsible for final page edits. Update only gh-copilot-sdk.html, explain what the SDK enables using the linked repository, match the home page style, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
 
 ## Acceptance criteria
 - [ ] The page explains the SDK's purpose and an integration use case, rather than only listing a link.

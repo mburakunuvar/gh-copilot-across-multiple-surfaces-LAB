@@ -1,6 +1,6 @@
 ---
 name: deploy2pages
-description: Push the reviewed site to main, verify its GitHub Pages URL, and close the lab's setup issue.
+description: Push the reviewed site to main, verify its GitHub Pages URL, and close the "2- GitHub Pages Setup" issue.
 ---
 
 # Deploy to GitHub Pages
@@ -44,12 +44,12 @@ If verification fails, report the blocker and leave the issue open.
 
 ## Close the setup issue
 
-After all checks pass, give the student the clickable `PAGES_URL` and deployed commit. Reuse the verified repository, URL, and SHA to find and close the single open issue titled `GitHub Pages Setup`:
+After all checks pass, give the student the clickable `PAGES_URL` and deployed commit. Reuse the verified repository, URL, and SHA to find and close the single open issue titled `2- GitHub Pages Setup`:
 
 ```bash
 ISSUE_NUMBER="$(gh api --hostname github.com --paginate \
   "repos/$REPOSITORY/issues?state=open&per_page=100" \
-  --jq '.[] | select(.pull_request == null and .title == "GitHub Pages Setup") | .number')" &&
+  --jq '.[] | select(.pull_request == null and .title == "2- GitHub Pages Setup") | .number')" &&
 [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]] &&
 gh issue close "$ISSUE_NUMBER" --repo "github.com/$REPOSITORY" --reason completed \
   --comment "Deployed and verified at $PAGES_URL (commit $REMOTE_SHA)."

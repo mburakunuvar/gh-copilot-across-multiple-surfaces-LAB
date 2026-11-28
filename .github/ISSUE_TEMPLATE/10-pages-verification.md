@@ -1,7 +1,7 @@
 ---
 name: "Step 10 — Verify GitHub Pages"
 about: "Verify the completed site on GitHub Pages"
-title: "Verify GitHub Pages"
+title: "10- Verify GitHub Pages"
 assigned-agent: "GH-Copilot-in-IDE"
 ---
 
@@ -15,13 +15,13 @@ GH-Copilot-in-IDE
 Use Copilot Chat in VS Code's Agent mode to inspect the repository and deployment status, then perform the final check in your browser.
 
 ## Before you start
-- Steps 1–9 are complete, including `Review the Web UI Page with Copilot` and `GH Copilot Code Review Page`.
+- Steps 1–9 are complete, including `4- Review the Web UI Page with Copilot` and `9- GH Copilot Code Review Page`.
 - All page changes are on `main`.
 
 Find exercises by their titles in the README, not by issue number. GitHub issue numbers may differ from lab step numbers.
 
 ## Suggested prompt
-> Help me complete the "Verify GitHub Pages" exercise. Find the issues for Steps 1–9 by the titles in the README, check that they are complete and the page changes are on main, inspect the latest Pages deployment, and report the live URL. Do not close this issue yet; I will check the deployed pages in my browser first.
+> Help me complete the "10- Verify GitHub Pages" exercise. Find the issues for Steps 1–9 by their numbered titles in the README, check that they are complete and the page changes are on main, inspect the latest Pages deployment, and report the live URL. Do not close this issue yet; I will check the deployed pages in my browser first.
 
 ## Steps
 

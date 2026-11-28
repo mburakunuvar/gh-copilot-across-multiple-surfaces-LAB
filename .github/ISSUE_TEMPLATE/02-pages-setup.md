@@ -1,7 +1,7 @@
 ---
 name: "Step 2 — GitHub Pages Setup"
 about: "Publish the site using GitHub Pages"
-title: "GitHub Pages Setup"
+title: "2- GitHub Pages Setup"
 assigned-agent: "GH-Copilot-in-IDE"
 ---
 
@@ -16,11 +16,11 @@ Stay on `main` and use Copilot Chat in VS Code's Agent mode with the workspace *
 
 ## Prerequisites
 - An authenticated GitHub CLI that can read Pages status and close this issue, and a repository eligible for public GitHub Pages.
-- `Scaffold and Beautify the Home Page` is complete and its reviewed changes are on local `main`, whether committed or uncommitted.
+- `1- Scaffold and Beautify the Home Page` is complete and its reviewed changes are on local `main`, whether committed or uncommitted.
 - The repository root contains `index.html`. Review all published source for secrets.
 
 ## Suggested prompt
-> Use the workspace deploy2pages skill to complete the "GitHub Pages Setup" issue. Review the Step 1 site changes, commit and push only the intended website changes from main to my remote repository if needed, and verify the deployment. After verification, report the live URL and commit, and close the issue with a comment containing both. Do not change Pages settings or create a branch or PR. Report any blocker.
+> Use the workspace deploy2pages skill to complete the "2- GitHub Pages Setup" issue. Review the Step 1 site changes, commit and push only the intended website changes from main to my remote repository if needed, and verify the deployment. After verification, report the live URL and commit, and close the issue with a comment containing both. Do not change Pages settings or create a branch or PR. Report any blocker.
 
 ## Steps
 1. On GitHub, open your repository's **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, and click **Save**. This may publish the current remote `main` immediately. If settings are unavailable, ask the instructor.
@@ -36,4 +36,4 @@ GitHub Pages publishes the current site after setup and updates it when changes 
 - [ ] This issue is closed with a comment containing the verified URL and deployed commit.
 
 ## Completion
-Once the skill verifies the deployment and closes this issue, continue with `GH Copilot in Web UI Page`.
+Once the skill verifies the deployment and closes this issue, continue with `3- GH Copilot in Web UI Page`.

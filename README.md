@@ -15,11 +15,11 @@ This is a Beginner Level Introduction Lab to experience Github Copilot in multip
 - [GitHub Copilot in your IDE](https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide)
 - [GitHub Copilot CLI](https://docs.github.com/en/copilot/get-started/cli-quickstart)
 
-Multiple agents from various different surfaces will be orchestraing together in order to complete all of the open issues in your repository. 
+Multiple agents from various different surfaces will be orchestrating together in order to complete all of the open issues in your repository. 
 
 
 **NOTE:**
- Some other useful alternatices such as The GitHub Copilot app, Copilot CLI GitHub Mobile are not covered in this lab. For a full list of "Where to use GitHub Copilot" you can refer to [Use Case Table](https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot#where-you-can-use-copilot)
+ Some other useful alternatives such as The GitHub Copilot app, Copilot CLI GitHub Mobile are not covered in this lab. For a full list of "Where to use GitHub Copilot" you can refer to [Use Case Table](https://docs.github.com/en/copilot/get-started/where-to-use-github-copilot#where-you-can-use-copilot)
 
 
 
@@ -57,7 +57,7 @@ The current lab has ten exercises. You publish the six-page starter in Step 2 an
    </p>
 
 2. For **Owner**, select the organization provided by your instructor or use your personal repository. Enter a
-   unique repository name, keep the default branch as `main`, and select
+   unique repository name, keep the default branch as `main`, choose `public` for visibility and
    **Create repository**.
 
    <p align="center">
@@ -100,23 +100,6 @@ Briefly explain #codebase.
 list open issues in this repo
 ```
 ---
-
-## Lab Steps
-
-
-| Step | GitHub issue title | Where to work | assigned-agent |
-|---|---|---|---|
-| 1 | [Scaffold and Beautify the Home Page](.github/ISSUE_TEMPLATE/01-home-page.md) | Agent mode in VS Code | `GH-Copilot-in-IDE` |
-| 2 | [GitHub Pages Setup](.github/ISSUE_TEMPLATE/02-pages-setup.md) | GitHub settings and Agent mode in VS Code | `GH-Copilot-in-IDE` |
-| 3 | [GH Copilot in Web UI Page](.github/ISSUE_TEMPLATE/03-gh-copilot-web-ui-page.md) | Coding Agent on GitHub.com | `GH-Copilot-on-Web` |
-| 4 | [Review the Web UI Page with Copilot](.github/ISSUE_TEMPLATE/04-copilot-code-review.md) | GitHub Copilot code review | `GH-Copilot-Code-Review` |
-| 5 | [GH Copilot in VS Code Page](.github/ISSUE_TEMPLATE/05-gh-copilot-vscode-page.md) | Agent mode in VS Code | `GH-Copilot-in-IDE` |
-| 6 | [GH Copilot CLI Page](.github/ISSUE_TEMPLATE/06-gh-copilot-cli-page.md) | Copilot CLI | `GH-Copilot-CLI` |
-| 7 | [GH Copilot SDK Page](.github/ISSUE_TEMPLATE/07-gh-copilot-sdk-page.md) | Copilot CLI with `/fleet` | `GH-Copilot-CLI-fleet` |
-| 8 | [GH Copilot App Page](.github/ISSUE_TEMPLATE/08-gh-copilot-app-page.md) | Copilot CLI with `/fleet` | `GH-Copilot-CLI-fleet` |
-| 9 | [GH Copilot Code Review Page](.github/ISSUE_TEMPLATE/09-gh-copilot-code-review-page.md) | Copilot CLI with `/fleet` | `GH-Copilot-CLI-fleet` |
-| 10 | [Verify GitHub Pages](.github/ISSUE_TEMPLATE/10-pages-verification.md) | Agent mode in VS Code and browser | `GH-Copilot-in-IDE` |
-
 
 ### Step 1 — Build the home page
 
@@ -161,19 +144,19 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
    /deploy2pages
    ```
 
-   The skill pushes the reviewed site to `main` and verifies the deployment. It gives you the live URL and closes **GitHub Pages Setup** with a comment containing the verified URL and commit. If verification fails, it leaves the issue open.
+   The skill pushes the reviewed site to `main` and verifies the deployment. It gives you the live URL and closes **2- GitHub Pages Setup** with a comment containing the verified URL and commit. If verification fails, it leaves the issue open.
 
 
 ### Step 3 — Build the Web UI page
-**GitHub issue**: `GH Copilot in Web UI Page` · **assigned-agent**: `GH-Copilot-on-Web`
+**GitHub issue**: `3- GH Copilot in Web UI Page` · **assigned-agent**: `GH-Copilot-on-Web`
 
-1. After completing the home page and Pages setup, open the `GH Copilot in Web UI Page` issue on GitHub.com.
+1. After completing issues `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`, open the `3- GH Copilot in Web UI Page` issue on GitHub.com.
 2. Under **Assignees**, select **Copilot** to start Coding Agent. Let Copilot create the branch and pull request targeting `main`.
 3. [Review and preview](#review-and-preview) Copilot's PR. Confirm `gh-copilot-web-ui.html` explains cloud agent and code review, matches the home page, and includes the official reference and return links.
 4. Request corrections if needed. Link the PR in the issue, mark it ready for review if it is a draft, and leave **both the PR and the issue open** for Step 4.
 
 ### Step 4 — Review the Web UI page with Copilot
-**GitHub issue**: `Review the Web UI Page with Copilot` · **assigned-agent**: `GH-Copilot-Code-Review`
+**GitHub issue**: `4- Review the Web UI Page with Copilot` · **assigned-agent**: `GH-Copilot-Code-Review`
 
 1. Open the unmerged Step 3 Web UI PR on GitHub.com. Do not assign the review issue to Copilot or open a second PR.
 2. In the PR sidebar under **Reviewers**, request a review from **Copilot**. See [Using GitHub Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review?tool=webui).
@@ -181,7 +164,7 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 4. Once required checks and approvals pass, merge the PR into `main`. Add the PR link and a short review summary to the Step 4 issue, then close both issues if they are still open. Update local `main` before continuing.
 
 ### Step 5 — Build the VS Code page
-**GitHub issue**: `GH Copilot in VS Code Page` · **assigned-agent**: `GH-Copilot-in-IDE`
+**GitHub issue**: `5- GH Copilot in VS Code Page` · **assigned-agent**: `GH-Copilot-in-IDE`
 
 1. Follow [Start an exercise branch](#start-an-exercise-branch) to create `lab/vscode-page` from the updated `main`, including the merged Web UI changes.
 2. Open the cloned repository folder in VS Code, open Copilot Chat, and select **Agent** mode.
@@ -190,7 +173,7 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 5. Preview the changes, then [open and merge a pull request](#open-a-pull-request). Close the issue after merging.
 
 ### Step 6 — Build the CLI page
-**GitHub issue**: `GH Copilot CLI Page` · **assigned-agent**: `GH-Copilot-CLI`
+**GitHub issue**: `6- GH Copilot CLI Page` · **assigned-agent**: `GH-Copilot-CLI`
 
 1. Follow [Start an exercise branch](#start-an-exercise-branch) to create `lab/cli-page` from the updated `main`, then start Copilot CLI from the repository folder:
 
@@ -203,7 +186,7 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 4. Preview the changes, then [open and merge a pull request](#open-a-pull-request). Close the issue after merging.
 
 ### Step 7 — Build the SDK page
-**GitHub issue**: `GH Copilot SDK Page` · **assigned-agent**: `GH-Copilot-CLI-fleet`
+**GitHub issue**: `7- GH Copilot SDK Page` · **assigned-agent**: `GH-Copilot-CLI-fleet`
 
 1. Follow [Start an exercise branch](#start-an-exercise-branch) to create `lab/sdk-page` from the updated `main`, then start Copilot CLI from the repository folder.
 2. Send the exercise's **Suggested prompt**, including its `/fleet` prefix. The target is `gh-copilot-sdk.html`; no SDK installation is required. Keep concurrent subtasks independent and final page edits with one agent.
@@ -211,7 +194,7 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 4. Preview the changes, then [open and merge a pull request](#open-a-pull-request). Close the issue after merging.
 
 ### Step 8 — Build the Copilot App page
-**GitHub issue**: `GH Copilot App Page` · **assigned-agent**: `GH-Copilot-CLI-fleet`
+**GitHub issue**: `8- GH Copilot App Page` · **assigned-agent**: `GH-Copilot-CLI-fleet`
 
 1. Follow [Start an exercise branch](#start-an-exercise-branch) to create `lab/app-page` from the updated `main`, then start Copilot CLI from the repository folder.
 2. Send the exercise's **Suggested prompt**, including its `/fleet` prefix. The target is `gh-copilot-app.html`; no App installation is required. Keep concurrent subtasks independent and final page edits with one agent.
@@ -219,7 +202,7 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 4. Preview the changes, then [open and merge a pull request](#open-a-pull-request). Close the issue after merging.
 
 ### Step 9 — Build the Code Review page
-**GitHub issue**: `GH Copilot Code Review Page` · **assigned-agent**: `GH-Copilot-CLI-fleet`
+**GitHub issue**: `9- GH Copilot Code Review Page` · **assigned-agent**: `GH-Copilot-CLI-fleet`
 
 1. Follow [Start an exercise branch](#start-an-exercise-branch) to create `lab/code-review-page` from the updated `main`, then start Copilot CLI.
 2. Send the exercise's **Suggested prompt** with `/fleet`. Use the [official GitHub Copilot code review overview](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review) as the source, with one agent responsible for final edits.
@@ -227,14 +210,14 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 4. [Open and merge a pull request](#open-a-pull-request) for the two files. Close the issue after merging.
 
 ### Step 10 — Check the published website
-**GitHub issue**: `Verify GitHub Pages` · **assigned-agent**: `GH-Copilot-in-IDE`
+**GitHub issue**: `10- Verify GitHub Pages` · **assigned-agent**: `GH-Copilot-in-IDE`
 
 1. Open your repository folder in VS Code and send the verification exercise's **Suggested prompt** in Copilot Chat's **Agent** mode to check that Steps 1–9 are complete and the latest changes are on `main`.
 2. Wait for the latest GitHub Pages deployment to finish. If the site has not updated, check **Settings → Pages** and the repository's **Actions** tab.
 3. Open the deployed Pages URL, not a local file. Open all six topic links on the home page, including **GH Copilot Code Review**.
 4. On every topic page, select **Back to Home** and confirm it returns to the home page.
 5. Check the pages at a narrow browser width and navigate the links with the keyboard.
-6. Add the site URL, the deployment result, and your navigation results to the `Verify GitHub Pages` issue. Close it when all acceptance criteria pass.
+6. Add the site URL, the deployment result, and your navigation results to the `10- Verify GitHub Pages` issue. Close it when all acceptance criteria pass.
 
 ---
 
@@ -278,33 +261,23 @@ If Git reports a conflict or rejects a push, stop and resolve it with your instr
 
 ---
 
-## Troubleshooting
 
-| Problem | What to do |
-|---|---|
-| Setup fails or some exercise titles are missing | Check **Actions → Setup Lab Issues** and inspect the logs. Confirm that Issues and Actions are enabled and repository policies permit issue creation. Ask your instructor to help resolve policy failures. After the cause is fixed, the next push to `main` automatically retries setup; existing exercises are kept. |
-| Copilot or Agent mode is unavailable | Confirm you are signed in with an account that has Copilot access. Ask your instructor or administrator to check organization policies and Coding Agent availability. |
-| Copilot is missing under **Reviewers** | Open the Step 3 Web UI pull request, not the Step 4 issue. Confirm GitHub Copilot code review is available for your account and repository. Ask your instructor or administrator to check access before merging. |
-| Pages settings are missing or publishing is unavailable | Ask the repository administrator to check your permissions and repository eligibility. |
-| The live site has not updated | Confirm changes are on `main` and the latest Pages deployment succeeded. Wait for it to finish, then refresh the deployed URL. |
-| A page link returns 404 | Check the filename, capitalization, and relative path. Confirm the target file is on `main`. |
-| Git reports conflicts or rejects a push | Stop before pushing and ask your instructor to help resolve the divergence. Do not discard changes or force-push. |
 
----
 
-## Repo Contents
 
-| File | Description |
-|---|---|
-| `README.md` | This file |
-| `index.html` | Home page — GitHub Copilot overview with navigation |
-| `gh-copilot-vscode.html` | Child page — GH Copilot in VS Code |
-| `gh-copilot-web-ui.html` | Child page — GH Copilot in Web UI |
-| `gh-copilot-cli.html` | Child page — GH Copilot CLI |
-| `gh-copilot-sdk.html` | Child page — GH Copilot SDK |
-| `gh-copilot-app.html` | Child page — GH Copilot App |
-| `gh-copilot-code-review.html` | Child page — added in Step 9 |
-| `.github/workflows/setup-issues.yml` | Automatically creates missing exercise issues with assigned-agent metadata on pushes to `main` in student copies |
-| `.github/ISSUE_TEMPLATE/` | Canonical exercise titles, assigned-agent metadata, task bodies, and acceptance criteria used by the setup workflow |
 
-To change an exercise, edit its issue template. Keep `title` and `assigned-agent` double-quoted in the frontmatter, and keep the assigned-agent value in the issue body consistent with that metadata. Setup reads those files instead of maintaining a second copy of the instructions in the workflow. Existing GitHub issue bodies are intentionally left unchanged.
+## Appendix 
+###  Created Issues 
+
+| Step | GitHub issue title | Where to work | assigned-agent |
+|---|---|---|---|
+| 1 | [1- Scaffold and Beautify the Home Page](.github/ISSUE_TEMPLATE/01-home-page.md) | Agent mode in VS Code | `GH-Copilot-in-IDE` |
+| 2 | [2- GitHub Pages Setup](.github/ISSUE_TEMPLATE/02-pages-setup.md) | GitHub settings and Agent mode in VS Code | `GH-Copilot-in-IDE` |
+| 3 | [3- GH Copilot in Web UI Page](.github/ISSUE_TEMPLATE/03-gh-copilot-web-ui-page.md) | Coding Agent on GitHub.com | `GH-Copilot-on-Web` |
+| 4 | [4- Review the Web UI Page with Copilot](.github/ISSUE_TEMPLATE/04-copilot-code-review.md) | GitHub Copilot code review | `GH-Copilot-Code-Review` |
+| 5 | [5- GH Copilot in VS Code Page](.github/ISSUE_TEMPLATE/05-gh-copilot-vscode-page.md) | Agent mode in VS Code | `GH-Copilot-in-IDE` |
+| 6 | [6- GH Copilot CLI Page](.github/ISSUE_TEMPLATE/06-gh-copilot-cli-page.md) | Copilot CLI | `GH-Copilot-CLI` |
+| 7 | [7- GH Copilot SDK Page](.github/ISSUE_TEMPLATE/07-gh-copilot-sdk-page.md) | Copilot CLI with `/fleet` | `GH-Copilot-CLI-fleet` |
+| 8 | [8- GH Copilot App Page](.github/ISSUE_TEMPLATE/08-gh-copilot-app-page.md) | Copilot CLI with `/fleet` | `GH-Copilot-CLI-fleet` |
+| 9 | [9- GH Copilot Code Review Page](.github/ISSUE_TEMPLATE/09-gh-copilot-code-review-page.md) | Copilot CLI with `/fleet` | `GH-Copilot-CLI-fleet` |
+| 10 | [10- Verify GitHub Pages](.github/ISSUE_TEMPLATE/10-pages-verification.md) | Agent mode in VS Code and browser | `GH-Copilot-in-IDE` |

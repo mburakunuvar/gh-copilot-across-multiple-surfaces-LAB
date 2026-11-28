@@ -1,7 +1,7 @@
 ---
 name: "Step 3 — GH Copilot in Web UI Page"
 about: "Build the GH Copilot in Web UI child page"
-title: "GH Copilot in Web UI Page"
+title: "3- GH Copilot in Web UI Page"
 assigned-agent: "GH-Copilot-on-Web"
 ---
 
@@ -23,7 +23,7 @@ GH-Copilot-on-Web
 This is the first exercise that uses a separate branch and PR. On GitHub.com, select **Copilot** under this issue's **Assignees** and let Coding Agent create the branch and pull request targeting `main`.
 
 ## Before you start
-Complete `Scaffold and Beautify the Home Page` and `GitHub Pages Setup`. The home page changes must be on `main` before Copilot starts.
+Complete `1- Scaffold and Beautify the Home Page` and `2- GitHub Pages Setup`. The home page changes must be on `main` before Copilot starts.
 
 ## Acceptance criteria
 - [ ] The page explains both cloud agent and code review, rather than only listing links.
@@ -34,4 +34,4 @@ Complete `Scaffold and Beautify the Home Page` and `GitHub Pages Setup`. The hom
 ## Completion
 1. Inspect Copilot's pull request and preview the page locally. Request corrections if needed.
 2. Link the PR in this issue and mark it ready for review if it is a draft.
-3. Leave both the PR and this issue open for **Review the Web UI Page with Copilot** (Step 4).
+3. Leave both the PR and this issue open for **4- Review the Web UI Page with Copilot**.

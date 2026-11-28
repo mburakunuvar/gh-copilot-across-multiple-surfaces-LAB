@@ -1,7 +1,7 @@
 ---
 name: "Step 9 — GH Copilot Code Review Page"
 about: "Add a child page explaining GitHub Copilot code review"
-title: "GH Copilot Code Review Page"
+title: "9- GH Copilot Code Review Page"
 assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
@@ -20,7 +20,7 @@ After the App page PR is merged, create `lab/code-review-page` from the updated 
 Start Copilot CLI in the repository folder and use `/fleet`. Keep source research and content planning independent, and have one agent make the final edits.
 
 ## Suggested prompt
-> /fleet Complete the "GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent create gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "9- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent create gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
 
 ## Acceptance criteria
 - [ ] The page explains Copilot code review and the developer's role in evaluating its feedback.
@@ -30,4 +30,4 @@ Start Copilot CLI in the repository folder and use `/fleet`. Keep source researc
 ## Completion
 1. Review the changes to both files and preview the navigation locally.
 2. Follow **Open a pull request** in the README to push your branch, open a PR targeting `main`, and merge it after review.
-3. Close this issue once the changes are on `main`, then continue to **Verify GitHub Pages** (Step 10).
+3. Close this issue once the changes are on `main`, then continue to `10- Verify GitHub Pages`.
