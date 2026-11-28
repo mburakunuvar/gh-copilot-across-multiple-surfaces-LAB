@@ -28,7 +28,7 @@ Open your repository in VS Code, choose **Agent** mode in Copilot Chat, and send
 Confirm that the **Setup Lab Issues** workflow succeeded. In your own lab repository, switch to local `main` and pull the latest changes. Do not create a branch or PR for this exercise. You do not need GitHub Pages enabled to preview the site locally.
 
 ## Suggested prompt
-> Complete the "Scaffold and Beautify the Home Page" issue on my local main branch. Follow its requirements, create a consistent responsive style for the home and topic pages, and preserve their filenames and relative navigation links. Do not create a branch or PR, commit, push, or close the issue; I will review and publish the changes myself.
+> Complete the "Scaffold and Beautify the Home Page" issue on my local main branch. Follow its requirements, create a consistent responsive style for the home and topic pages, and preserve their filenames and relative navigation links. Do not create a branch or PR, commit, push, or close the issue; I will review the changes before deploying them in Step 2.
 
 ## Acceptance criteria
 - [ ] The home page has the requested title, introduction, and five clearly labeled navigation buttons.
@@ -37,5 +37,5 @@ Confirm that the **Setup Lab Issues** workflow succeeded. In your own lab reposi
 
 ## Completion
 1. Review the diff and preview the pages locally.
-2. Follow **Step 1 — Build the home page** in the README to stage the exercise files, commit, and push directly to `main`.
-3. Confirm the changes are on GitHub's `main`, then close this issue and start `GitHub Pages Setup`.
+2. Once the changes meet the acceptance criteria, close this issue and leave the reviewed changes on local `main`.
+3. Continue to `GitHub Pages Setup`, where the site changes are committed and pushed before deployment.
