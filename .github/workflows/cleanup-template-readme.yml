@@ -7,7 +7,7 @@ on:
 jobs:
   cleanup:
     # Only run in repos created from the template, not in the template itself
-    if: github.repository != 'mburakunuvar/gh-copilot-JUNE26-LIVE-DEMO-DONT-DELETE'
+    if: github.repository != 'mburakunuvar/gh-copilot-across-multiple-surfaces-DEMO-DONT-DELETE'
     runs-on: ubuntu-latest
     permissions:
       contents: write
