@@ -14,7 +14,7 @@ Build a child page for **GH Copilot in Web UI**.
 - The page should follow the same structure and style as the home page (`index.html`).
 - Include links to:
   - https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent
-  - https://docs.github.com/en/copilot/concepts/agents/code-review
+  - https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
 
 ## assigned-agent
 GH-Copilot-on-Web
@@ -29,8 +29,9 @@ Complete `Scaffold and Beautify the Home Page` and `GitHub Pages Setup`. The hom
 - [ ] The page explains both cloud agent and code review, rather than only listing links.
 - [ ] Both official reference links and the relative `Back to Home` link to `index.html` work.
 - [ ] The page matches the home page and remains readable on narrow screens.
+- [ ] A pull request targeting `main` is linked from this issue and left open for Step 4.
 
 ## Completion
-1. Review Copilot's pull request and preview the page locally. Request corrections if needed.
-2. When satisfied, mark the pull request ready for review if it is a draft and merge it into `main` after any required checks pass.
-3. Close this issue if merging did not close it automatically. Update your local `main` before starting `GH Copilot in VS Code Page`.
+1. Inspect Copilot's pull request and preview the page locally. Request corrections if needed.
+2. Link the PR in this issue and mark it ready for review if it is a draft.
+3. Leave both the PR and this issue open for **Review the Web UI Page with Copilot** (Step 4).

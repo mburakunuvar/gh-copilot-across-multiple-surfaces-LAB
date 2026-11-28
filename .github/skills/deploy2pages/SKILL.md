@@ -1,13 +1,13 @@
 ---
 name: deploy2pages
-description: Push the reviewed static site to main and verify its GitHub Pages deployment.
+description: Push the reviewed site to main, verify its GitHub Pages URL, and close the lab's setup issue.
 ---
 
 # Deploy to GitHub Pages
 
 Use for Step 2 after the student configures **Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/(root)` → Save**. Saving can trigger a deployment of the existing remote `main` before the reviewed site is pushed.
 
-Work on `main`; do not create a branch or PR, change Pages settings, close the issue, or stage `.github/skills/`. Never expose secrets.
+Work on `main`; do not create a branch or PR, change Pages settings, or stage `.github/skills/`. Never expose secrets.
 
 ## Publish
 
@@ -40,4 +40,19 @@ Confirm `REMOTE_SHA` matches the reviewed commit. Check the build status for up 
 )
 ```
 
-Report the URL and deployed commit only after all checks pass. On API errors, a build timeout, or a page that fails to load, report the blocker.
+If verification fails, report the blocker and leave the issue open.
+
+## Close the setup issue
+
+After all checks pass, give the student the clickable `PAGES_URL` and deployed commit. Reuse the verified repository, URL, and SHA to find and close the single open issue titled `GitHub Pages Setup`:
+
+```bash
+ISSUE_NUMBER="$(gh api --hostname github.com --paginate \
+  "repos/$REPOSITORY/issues?state=open&per_page=100" \
+  --jq '.[] | select(.pull_request == null and .title == "GitHub Pages Setup") | .number')" &&
+[[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]] &&
+gh issue close "$ISSUE_NUMBER" --repo "github.com/$REPOSITORY" --reason completed \
+  --comment "Deployed and verified at $PAGES_URL (commit $REMOTE_SHA)."
+```
+
+Confirm closure only if the command succeeds. If there is no unique open match or closure fails, report that without closing a different issue.
