@@ -1,13 +1,24 @@
 name: Setup Lab Issues
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: setup-lab-issues
+  cancel-in-progress: false
 
 jobs:
   create-issues:
-    name: Create lab issues
+    name: Create missing lab issues
+    if: >-
+      github.repository != 'mburakunuvar/gh-copilot-across-multiple-surfaces-DEMO-DONT-DELETE' &&
+      !github.event.repository.is_template &&
+      !github.event.repository.fork
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
 
     env:
@@ -15,223 +26,47 @@ jobs:
       REPO: ${{ github.repository }}
 
     steps:
-      - name: Create labels
-        run: |
-          gh label create "init-demo"    --repo "$REPO" --color "D93F0B" --description "Initial lab setup tasks"          --force
-          gh label create "coding-agent" --repo "$REPO" --color "0E8A16" --description "Assigned to Cloud Agent on Github.com"  --force
-          gh label create "copilot-cli"  --repo "$REPO" --color "1D76DB" --description "Assigned to Copilot CLI"          --force
-          gh label create "agent-mode"   --repo "$REPO" --color "5319E7" --description "Assigned to Agent Mode in IDE"    --force
+      - uses: actions/checkout@v4
 
-      - name: Check if lab issues already exist
-        id: check
+      - name: Create missing exercises from issue templates
+        shell: bash
         run: |
-          FOUND=$(gh issue list --repo "$REPO" --state all --search '"GitHub Pages Setup" in:title' --json title --jq '[.[] | select(.title == "GitHub Pages Setup")] | length')
-          if [ "$FOUND" -gt 0 ]; then
-            echo "Lab setup issue already exists; skipping issue creation."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          existing_titles="$RUNNER_TEMP/lab-issue-titles.txt"
+          body="$RUNNER_TEMP/lab-issue-body.md"
+          gh api --paginate "repos/$REPO/issues?state=all&per_page=100" \
+            --jq '.[] | select(.pull_request == null) | .title' > "$existing_titles"
+
+          shopt -s nullglob
+          templates=(.github/ISSUE_TEMPLATE/[0-9][0-9]-*.md)
+          if [ "${#templates[@]}" -eq 0 ]; then
+            echo "No lab issue templates found." >&2
+            exit 1
           fi
 
-      - name: Issue 1 — GitHub Pages Setup
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Publish the repository's existing site using GitHub Pages.
+          created=0
+          skipped=0
+          for template in "${templates[@]}"; do
+            title=$(awk -F '"' '/^title: / { print $2; exit }' "$template")
+            assigned_agent=$(awk -F '"' '/^assigned-agent: / { print $2; exit }' "$template")
+            if [ -z "$title" ] || [ -z "$assigned_agent" ]; then
+              echo "Missing quoted title or assigned-agent in $template." >&2
+              exit 1
+            fi
 
-          ## Prerequisites
-          - Repository administrator access and a repository eligible for GitHub Pages.
-          - The `main` branch contains `index.html` in the repository root. Do not keep secrets in the published source.
+            if grep -Fxq -- "$title" "$existing_titles"; then
+              echo "Keeping existing exercise: $title"
+              skipped=$((skipped + 1))
+              continue
+            fi
 
-          ## Steps
-          1. Open the repository on GitHub and go to **Settings → Pages**.
-          2. Under **Build and deployment**, select **Deploy from a branch**.
-          3. Select the **main** branch and **/(root)** folder, then save.
-          4. Wait for the Pages deployment to complete. Find the site URL in **Settings → Pages** and open it to verify the home page loads.
-          5. Record the live URL in this issue and close it.
+            awk 'BEGIN { delimiters = 0 }
+              /^---\r?$/ && delimiters < 2 { delimiters++; next }
+              delimiters == 2 { sub(/\r$/, ""); print }' "$template" > "$body"
+            echo "Creating exercise: $title (assigned-agent: $assigned_agent)"
+            gh issue create --repo "$REPO" --title "$title" --body-file "$body"
+            printf '%s\n' "$title" >> "$existing_titles"
+            created=$((created + 1))
+          done
 
-          GitHub Pages publishes the current site after setup and updates it when changes are pushed to `main`; it does not wait for the page issues to close.
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "init-demo" --title "GitHub Pages Setup" --body-file /tmp/body.md
-
-      - name: Issue 2 — Scaffold and Beautify the Home Page
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Scaffold and beautify the existing `index.html` as an **Explore GitHub Copilot** overview page with:
-          - Title: **Explore GitHub Copilot across multiple modes**
-          - Explore GitHub Copilot across multiple modes — IDE, Web UI, CLI, SDK, and App.
-          - Five navigation buttons linking to:
-            1. **GH Copilot in VS Code** → `gh-copilot-vscode.html`
-            2. **GH Copilot in Web UI** → `gh-copilot-web-ui.html`
-            3. **GH Copilot CLI** → `gh-copilot-cli.html`
-            4. **GH Copilot SDK** → `gh-copilot-sdk.html`
-            5. **GH Copilot App** → `gh-copilot-app.html`
-
-          The topic pages (`gh-copilot-vscode.html`, `gh-copilot-web-ui.html`, `gh-copilot-cli.html`, `gh-copilot-sdk.html`, `gh-copilot-app.html`) already exist in the repo — update and beautify them to match the home page style.
-
-          ## Assigned to
-          GitHub Copilot CLI
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "copilot-cli" --title "Scaffold and Beautify the Home Page" --body-file /tmp/body.md
-
-      - name: Issue 3 — GH Copilot in Web UI Page
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Build a child page for **GH Copilot in Web UI**.
-
-          - Title: **GH Copilot in Web UI**
-          - File name: `gh-copilot-web-ui.html`
-          - The page should follow the same structure and style as the home page (`index.html`).
-          - Include links to:
-            - https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent
-            - https://docs.github.com/en/copilot/concepts/agents/code-review
-
-          ## Assigned to
-          Cloud Agent on Github.com
-
-          ## Completion
-          Once the page is built:
-          1. Commit the changes
-          2. Pull and rebase from remote: `git pull --rebase origin main`
-          3. Push to remote: `git push origin main`
-          4. Close this issue from the GitHub UI or with `gh issue close <this-issue-number>`
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "coding-agent" --title "GH Copilot in Web UI Page" --body-file /tmp/body.md
-
-      - name: Issue 4 — GH Copilot in VS Code Page
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Build a child page for **GH Copilot in VS Code**.
-
-          - Title: **GH Copilot in VS Code**
-          - File name: `gh-copilot-vscode.html`
-          - The page should follow the same structure and style as the home page (`index.html`).
-          - Use https://code.visualstudio.com/docs/agents/concepts/overview for content.
-
-          ## Assigned to
-          Copilot Agent Mode (IDE)
-
-          ## Completion
-          Once the page is built:
-          1. Commit the changes
-          2. Pull and rebase from remote: `git pull --rebase origin main`
-          3. Push to remote: `git push origin main`
-          4. Close this issue from the GitHub UI or with `gh issue close <this-issue-number>`
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "agent-mode" --title "GH Copilot in VS Code Page" --body-file /tmp/body.md
-
-      - name: Issue 5 — GH Copilot CLI Page
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Build a child page for **GH Copilot CLI**.
-
-          - Title: **GH Copilot CLI**
-          - File name: `gh-copilot-cli.html`
-          - The page should follow the same structure and style as the home page (`index.html`).
-          - Use https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview for content.
-
-          ## Assigned to
-          GitHub Copilot CLI
-
-          ## Completion
-          Once the page is built:
-          1. Commit the changes
-          2. Pull and rebase from remote: `git pull --rebase origin main`
-          3. Push to remote: `git push origin main`
-          4. Close this issue from the GitHub UI or with `gh issue close <this-issue-number>`
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "copilot-cli" --title "GH Copilot CLI Page" --body-file /tmp/body.md
-
-      - name: Issue 6 — GH Copilot SDK Page
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Build a child page for **GH Copilot SDK**.
-
-          - Title: **GH Copilot SDK**
-          - File name: `gh-copilot-sdk.html`
-          - The page should follow the same structure and style as the home page (`index.html`).
-          - Use https://github.com/github/copilot-sdk?utm_source=blog-cli-sdk-repo-cta&utm_medium=blog&utm_campaign=cli-sdk-jan-2026 for content.
-
-          ## Assigned to
-          GitHub Copilot CLI
-
-          ## Completion
-          Once the page is built:
-          1. Commit the changes
-          2. Pull and rebase from remote: `git pull --rebase origin main`
-          3. Push to remote: `git push origin main`
-          4. Close this issue from the GitHub UI or with `gh issue close <this-issue-number>`
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "copilot-cli" --title "GH Copilot SDK Page" --body-file /tmp/body.md
-
-      - name: Issue 7 — GH Copilot App Page
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Build a child page for **GH Copilot App**.
-
-          - Title: **GH Copilot App**
-          - File name: `gh-copilot-app.html`
-          - The page should follow the same structure and style as the home page (`index.html`).
-          - Use https://github.com/github/app for content.
-
-          ## Assigned to
-          GitHub Copilot CLI
-
-          ## Completion
-          Once the page is built:
-          1. Commit the changes
-          2. Pull and rebase from remote: `git pull --rebase origin main`
-          3. Push to remote: `git push origin main`
-          4. Close this issue from the GitHub UI or with `gh issue close <this-issue-number>`
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "copilot-cli" --title "GH Copilot App Page" --body-file /tmp/body.md
-
-      - name: Issue 8 — Verify GitHub Pages
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          cat > /tmp/body.md <<'EOF'
-          ## Task
-          Verify the completed site published by GitHub Pages.
-
-          ## Pre-flight requirements
-          1. **GitHub Pages Setup** (Issue 1) is complete.
-          2. The six page issues (Issues 2–7) are complete and their changes are pushed to `main`.
-
-          ## Steps
-
-          1. Confirm Issues 2–7 are closed and their changes are on `main`.
-          2. Wait for the latest GitHub Pages deployment to complete. Check **Settings → Pages** and the **Actions** tab if the site has not updated.
-          3. Open the URL shown in **Settings → Pages**. Verify the home page, all five child-page links, and each return link.
-          4. Record the live URL and verification results in this issue.
-
-          ## Assigned to
-          GitHub Copilot CLI
-
-          ## Completion
-          Once the live site is verified, close this issue:
-          ```bash
-          gh issue close <this-issue-number>
-          ```
-          EOF
-          sed -i 's/^          //' /tmp/body.md
-          gh issue create --repo "$REPO" --label "copilot-cli" --title "Verify GitHub Pages" --body-file /tmp/body.md
+          echo "Created $created exercise(s); kept $skipped existing exercise(s)." | tee -a "$GITHUB_STEP_SUMMARY"
