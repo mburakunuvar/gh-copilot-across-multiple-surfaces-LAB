@@ -6,7 +6,7 @@ assigned-agent: "GH-Copilot-CLI-fleet"
 ---
 
 ## Task
-Create `gh-copilot-code-review.html` with the title **GH Copilot Code Review**. Match the other topic pages and use the [official GitHub Copilot code review overview](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review).
+Expand the starter page `gh-copilot-code-review.html`, keeping the title **GH Copilot Code Review**. Match the other topic pages and use the [official GitHub Copilot code review overview](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review).
 
 Explain what Copilot reviews, what feedback it provides, and how a person evaluates suggestions before merging. Add a **GH Copilot Code Review** link to `index.html` and a relative **Back to Home** link to the new page.
 
@@ -20,7 +20,7 @@ After the App page PR is merged, create `lab/code-review-page` from the updated 
 Start Copilot CLI in the repository folder and use `/fleet`. Keep source research and content planning independent, and have one agent make the final edits.
 
 ## Suggested prompt
-> /fleet Complete the "9- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent create gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
+> /fleet Complete the "9- GH Copilot Code Review Page" issue. Research the official overview and plan the content in parallel. Have one agent expand the starter gh-copilot-code-review.html and add its navigation link to index.html. Explain how to use Copilot's review feedback without treating it as approval. Match the existing pages, link to the official overview, and include a Back to Home link. Do not commit, push, or close the issue yet; I will review the changes first.
 
 ## Acceptance criteria
 - [ ] The page explains Copilot code review and the developer's role in evaluating its feedback.
