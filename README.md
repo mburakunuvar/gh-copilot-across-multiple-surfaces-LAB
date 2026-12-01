@@ -25,7 +25,7 @@ Multiple agents from various different surfaces will be orchestrating together i
 
 ## Agenda:
 
-You'll build and publish a six-page website about GitHub Copilot. Set up your own repository, then complete the ten exercises in order.
+You'll build and publish a seven-page website about GitHub Copilot. Set up your own repository, then complete the ten exercises in order.
 
 | Phase | Activity | Where to work | Outcome |
 | :--: | --- | --- | --- |
@@ -144,6 +144,20 @@ fix issue 1
 It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. Walk through other available models, agent modes, and permissions while waiting. Review the generated site, then proceed to Step 2.
 
 
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
+
+
+
 ### Step 2 — Publish the site with GitHub Pages
 
 1. In your GitHub repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, and click **Save**. This can trigger a deployment of the current remote `main`. If you cannot change the settings, ask your instructor or repository administrator.
@@ -173,6 +187,18 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 
 
 
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
+
 ### Step 3 — Build the Web UI page
 
    <p align="center">
@@ -194,6 +220,18 @@ It will take 2-3 minutes for Agent mode in VS Code to scaffold your home page. W
 
 
 
+
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
 
 ### Step 4 — Review the Web UI page with Copilot
 **GitHub issue**: `4- Review the Web UI Page with Copilot` · **assigned-agent**: `GH-Copilot-Code-Review`
@@ -226,6 +264,18 @@ $ git pull --ff-only origin main
 
 
 
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
+
 ### Step 5 — Build the VS Code page
 
 For this issue we'll use the Agent Mode in VS Code. This time select [MAI Code 2 Flash](https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/) as the model and then type In Copilot Chat Window: 
@@ -248,6 +298,18 @@ Once the agent completes creating the `gh-copilot-vscode.html`, review the file 
 ```
 commit, push to remote and close the issue
 ```
+
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
 
 ### Step 6 — Build the CLI page
 
@@ -279,6 +341,18 @@ commit, push to remote and close the issue
 ```
 
 
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
+
 ### Steps 7, 8, and 9 — Build the SDK, Copilot App, and Code Review pages
 
 So far we've been assigning issues to different agents in different surfaces one by one. How about waking up a fleet of agents that'll work simultaneously for the remaining ones ?
@@ -309,6 +383,18 @@ Review all the new code created and then type
 commit, push to remote and close these issues
 ```
 
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — step complete! 🎉</strong><br />
+   Ready for the next step? Keep going below! 👇
+</p>
+
+---
+
 ### Step 10 — Check the published website
 
 
@@ -327,6 +413,18 @@ fix issue10
 ```
 
 
+
+---
+
+<p align="center">
+   <img src="https://octodex.github.com/images/Professortocat_v2.png" height="100" alt="Professortocat celebrating your progress" />
+</p>
+<p align="center">
+   <strong>🎉 Nice work — lab complete! 🎉</strong><br />
+   Explore the additional resources below. 👇
+</p>
+
+---
 
 ## Appendix 
 
